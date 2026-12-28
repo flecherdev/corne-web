@@ -1,0 +1,29 @@
+{
+  "name": "corne-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Configurador web para teclados Corne, conectado a corne-cli",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test --import tsx \"tests/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "astro": "^7.5.3",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  }
+}
