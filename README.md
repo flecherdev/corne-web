@@ -33,6 +33,18 @@ Los cambios en vivo funcionan solo si el teclado ya tiene un firmware con VIA. S
 
 Los macros, combos, pantallas y tiempos van dentro del firmware: si los cambiás hay que compilar y copiar otra vez.
 
+## En la Raspberry Pi
+
+```bash
+PI_HOST=usuario@ip-de-la-pi ./deploy/pi.sh   # desde Git Bash en Windows
+```
+
+Compila en la PC y levanta un contenedor con los archivos en el puerto 8092. corne-cli sigue corriendo en la PC donde está enchufado el teclado, y tiene que permitir esa dirección:
+
+```bash
+npm run dev -- serve --origin http://ip-de-la-pi:8092
+```
+
 ## Desarrollo
 
 ```bash
