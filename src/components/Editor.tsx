@@ -11,6 +11,7 @@ import { Keyboard } from './Keyboard';
 import { KeyPicker } from './KeyPicker';
 import { LayerTabs } from './LayerTabs';
 import { MacrosPanel } from './MacrosPanel';
+import { ScreensPanel } from './ScreensPanel';
 import { SettingsPanel } from './SettingsPanel';
 
 interface Props {
@@ -27,6 +28,7 @@ const PANELS = [
   { id: 'key', label: 'Tecla' },
   { id: 'macros', label: 'Macros' },
   { id: 'combos', label: 'Combos' },
+  { id: 'screens', label: 'Pantallas' },
   { id: 'settings', label: 'Ajustes' },
   { id: 'firmware', label: 'Firmware' },
 ] as const;
@@ -241,6 +243,7 @@ export function Editor({ api, index, initial, profiles, onOpen, onCreate, onDele
           )}
           {panel === 'macros' && <MacrosPanel keymap={keymap} onEdit={edit} />}
           {panel === 'combos' && <CombosPanel keymap={keymap} index={index} onEdit={edit} />}
+          {panel === 'screens' && <ScreensPanel api={api} keymap={keymap} onEdit={edit} onOpenFirmware={() => setPanel('firmware')} />}
           {panel === 'settings' && <SettingsPanel keymap={keymap} onEdit={edit} />}
           {/* Stays mounted so a running build is not lost when changing tabs. */}
           <div hidden={panel !== 'firmware'}>

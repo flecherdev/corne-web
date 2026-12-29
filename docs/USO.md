@@ -1,6 +1,6 @@
 # Uso
 
-corne-web necesita [corne-cli](https://github.com/flecherdev/corne-cli) 0.10.0 o más nuevo abierto con `corne serve` en la PC que tiene el teclado. Cómo instalarlo está en sus [primeros pasos](https://github.com/flecherdev/corne-cli/blob/main/docs/funcional/PRIMEROS_PASOS.md).
+corne-web necesita [corne-cli](https://github.com/flecherdev/corne-cli) 0.11.0 o más nuevo abierto con `corne serve` en la PC que tiene el teclado. Cómo instalarlo está en sus [primeros pasos](https://github.com/flecherdev/corne-cli/blob/main/docs/funcional/PRIMEROS_PASOS.md).
 
 ## Abrir corne-cli desde la página
 
@@ -48,6 +48,26 @@ En la solapa **Firmware**:
 2. **Compilar firmware**. Necesita QMK; en Windows, [QMK MSYS](https://docs.qmk.fm/newbs_getting_started).
 3. Desconectá el cable que une las mitades y enchufá una por USB en modo bootloader: doble toque en RESET, o BOOT apretado al enchufar.
 4. **Copiar a…** aparece solo cuando la detecta. Repetí con la otra mitad.
+
+## Pantallas
+
+En la solapa **Pantallas**, marcá *Elegir qué muestran las pantallas*. Cada mitad se configura por separado y la vista previa dibuja lo mismo que va a dibujar el teclado, píxel por píxel.
+
+| Muestra | Qué se ve |
+|---|---|
+| La tecla que tocás | La última tecla o atajo, en letra grande. Con *Mostrar lo que vas escribiendo*, el texto corrido |
+| La capa activa | El nombre de la capa |
+| La velocidad al escribir | Palabras por minuto |
+| Una imagen o un GIF | Un archivo tuyo, a pantalla completa |
+| Un texto fijo | Hasta 4 líneas |
+| Capa, velocidad y mayúsculas / Capa y última tecla | Varios datos juntos |
+
+- **Letra y tamaño**: hay tres letras, de 16 a 32 px de alto. Con la pantalla *Parada* llega a 48. Lo que no entra se achica solo.
+- **Se lee**: *Acostada* es 128 × 32, *Parada* es 32 × 128. Si en el teclado queda al revés, marcá *Darla vuelta*.
+- **Imágenes**: la pantalla solo prende o apaga puntos, no tiene grises. Los dibujos con mucho contraste quedan mejor; para fotos, probá *Hacer los grises con puntos*. De un GIF largo se guardan hasta 120 cuadros. Para volver a ajustar una imagen después de cambiar de solapa, elegí el archivo otra vez.
+- **Contraseñas**: las teclas se ven también mientras escribís una. *Borrar las teclas después de* limita cuánto quedan.
+
+El cambio se ve recién al reinstalar el firmware en las dos mitades, como explica la sección anterior.
 
 ## Ñ y acentos
 
