@@ -129,10 +129,29 @@ export function FirmwarePanel({ api, keymap, visible, onEdit, onSave }: Props) {
       {build && (
         <section>
           <h2>{running ? 'Compilando' : ready ? 'Firmware listo' : 'No compiló'}</h2>
+          {running && <BuildTime key={build.id} />}
           {build.error && <p class="notice error">{build.error}</p>}
           <pre class="log" ref={log} tabIndex={0}>{build.log.join('\n')}</pre>
         </section>
       )}
+    </div>
+  );
+}
+
+/** QMK goes quiet for minutes, so something has to show that it is still working. */
+function BuildTime() {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const start = Date.now();
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - start) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div>
+      <p>
+        Van {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}. En Windows suele tardar entre 2 y 4 minutos.
+      </p>
+      <p class="hint">QMK puede avisar que promicro_rp2040 es "deprecated" y después no escribir nada por un rato. Es normal: dejá abiertas esta página y la ventana de corne-cli.</p>
     </div>
   );
 }
