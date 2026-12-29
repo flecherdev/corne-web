@@ -13,7 +13,6 @@ corne launcher install
 Desde ahí, si corne-cli está cerrado, la página muestra **Abrir corne-cli**. El navegador pide confirmación y se conecta sola. Se abre una ventana: mientras siga abierta, la página funciona.
 
 - Con `--at-login` arranca con Windows, minimizado, y no hace falta el botón.
-- Para compilar firmware desde la web, corré `install` en la terminal de QMK MSYS.
 - `corne launcher remove` lo deshace.
 
 En macOS y Linux hay que abrir `corne serve` a mano.
@@ -46,7 +45,7 @@ Aplicar al teclado manda solo las teclas. Lo demás se compila: **macros, combos
 En la solapa **Firmware**:
 
 1. Dejá marcado *Incluir VIA*, así después podés cambiar teclas sin repetir esto.
-2. **Compilar firmware**. Necesita QMK; en Windows, abrí `corne serve` desde la terminal de QMK MSYS.
+2. **Compilar firmware**. Necesita QMK; en Windows, [QMK MSYS](https://docs.qmk.fm/newbs_getting_started).
 3. Desconectá el cable que une las mitades y enchufá una por USB en modo bootloader: doble toque en RESET, o BOOT apretado al enchufar.
 4. **Copiar a…** aparece solo cuando la detecta. Repetí con la otra mitad.
 
