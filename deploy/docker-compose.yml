@@ -1,0 +1,7 @@
+services:
+  corne-web:
+    build: .
+    container_name: corne-web
+    restart: unless-stopped
+    ports:
+      - "8092:80"

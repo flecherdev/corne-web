@@ -38,6 +38,7 @@ export interface OledConfig {
 export interface KeymapConfig {
   tappingTerm?: number;
   permissiveHold?: boolean;
+  spanishAltGr?: boolean;
   via?: { enabled: boolean };
   oledConfig?: OledConfig;
   composedModes?: { label: string; layer: number }[];
