@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { cliOriginFlag } from '../src/lib/origin';
 import { describeKey, formatAction, KeycodeIndex, parseAction } from '../src/lib/action.ts';
 import { halfShapes } from '../src/lib/geometry.ts';
 import { record, redo, startHistory, undo } from '../src/lib/history.ts';
@@ -86,4 +87,12 @@ test('undo and redo walk the same path', () => {
 test('the board has every position exactly once', () => {
   const positions = [...halfShapes('left'), ...halfShapes('right')].map((shape) => shape.position);
   assert.deepEqual(positions.sort((a, b) => a - b), Array.from({ length: 42 }, (_, i) => i));
+});
+
+test('asks for --origin only where corne-cli would reject the page', () => {
+  for (const origin of ['https://flecherdev.github.io', 'http://127.0.0.1:4321', 'http://localhost:4242']) {
+    assert.equal(cliOriginFlag(origin), '');
+  }
+  assert.equal(cliOriginFlag('http://192.168.1.10:8092'), ' --origin http://192.168.1.10:8092');
+  assert.equal(cliOriginFlag('https://flecherdev.github.io.evil.com'), ' --origin https://flecherdev.github.io.evil.com');
 });

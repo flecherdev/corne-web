@@ -1,6 +1,22 @@
 # Uso
 
-corne-web necesita [corne-cli](https://github.com/flecherdev/corne-cli) 0.9.0 o más nuevo abierto con `corne serve` en la PC que tiene el teclado. Cómo instalarlo está en sus [primeros pasos](https://github.com/flecherdev/corne-cli/blob/main/docs/funcional/PRIMEROS_PASOS.md).
+corne-web necesita [corne-cli](https://github.com/flecherdev/corne-cli) 0.10.0 o más nuevo abierto con `corne serve` en la PC que tiene el teclado. Cómo instalarlo está en sus [primeros pasos](https://github.com/flecherdev/corne-cli/blob/main/docs/funcional/PRIMEROS_PASOS.md).
+
+## Abrir corne-cli desde la página
+
+Una página no puede abrir programas por su cuenta. En Windows se habilita una sola vez, desde la carpeta de tus perfiles:
+
+```bash
+corne launcher install
+```
+
+Desde ahí, si corne-cli está cerrado, la página muestra **Abrir corne-cli**. El navegador pide confirmación y se conecta sola. Se abre una ventana: mientras siga abierta, la página funciona.
+
+- Con `--at-login` arranca con Windows, minimizado, y no hace falta el botón.
+- Para compilar firmware desde la web, corré `install` en la terminal de QMK MSYS.
+- `corne launcher remove` lo deshace.
+
+En macOS y Linux hay que abrir `corne serve` a mano.
 
 ## Crear un perfil
 
@@ -36,11 +52,13 @@ En la solapa **Firmware**:
 
 ## Ñ y acentos
 
-En **Ajustes**, marcá *Escribir ñ, acentos, ¿ y ¡ con AltGr* y reinstalá el firmware. Necesita una versión de corne-cli que lo incluya (posterior a la 0.9.0) y Windows con teclado en inglés. Los templates nuevos ya lo traen marcado.
+En **Ajustes**, marcá *Escribir ñ, acentos, ¿ y ¡ con AltGr* y reinstalá el firmware. Necesita Windows con teclado en inglés. Los templates nuevos ya lo traen marcado.
 
 ## Problemas frecuentes
 
 - **Falta abrir corne-cli**: `corne serve` no está corriendo, usa otro puerto, o la web está en otra máquina y falta `--origin`. La pantalla muestra el comando exacto.
 - **El navegador pregunta por el acceso a la red local**: aceptalo. Sin eso la página no puede hablar con corne-cli.
+- **El botón no abre nada**: falta `corne launcher install`, o cambiaste de versión de Node y hay que correrlo otra vez.
+- **Safari no conecta**: suele bloquear que una página HTTPS le hable a la PC. Usá Chrome o Edge, o la copia propia.
 - **No se detecta un Corne con VIA**: podés editar y guardar igual. Para cambios en vivo, instalá un firmware con VIA y conectá por USB la mitad principal.
 - **No está mi perfil**: `corne serve` está corriendo en otra carpeta. Al arrancar muestra cuál usa.
