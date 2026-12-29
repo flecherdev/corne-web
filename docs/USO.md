@@ -80,4 +80,5 @@ En **Ajustes**, marcá *Escribir ñ, acentos, ¿ y ¡ con AltGr* y reinstalá el
 - **El botón no abre nada**: falta `corne launcher install`, o cambiaste de versión de Node y hay que correrlo otra vez.
 - **Safari no conecta**: suele bloquear que una página HTTPS le hable a la PC. Usá Chrome o Edge, o la copia propia.
 - **No se detecta un Corne con VIA**: podés editar y guardar igual. Para cambios en vivo, instalá un firmware con VIA y conectá por USB la mitad principal.
+- **El perfil cambió fuera de esta página**: lo guardó otra pestaña o corne-cli. Si no tenías cambios, la página muestra la última versión; si tenías, pregunta antes de reemplazarla.
 - **No está mi perfil**: `corne serve` está corriendo en otra carpeta. Al arrancar muestra cuál usa.
