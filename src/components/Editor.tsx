@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { KeycodeIndex } from '../lib/action';
 import type { ApiError, CorneApi } from '../lib/api';
 import { record, redo, startHistory, undo } from '../lib/history';
-import { keyAt, layersFromKeyboard, setKey, swapKeys } from '../lib/keymap';
+import { keyAt, layersFromKeyboard, sameKeymap, setKey, swapKeys } from '../lib/keymap';
 import type { Keymap, ProfileSummary, Validation } from '../lib/types';
 import { useKeyboardStatus } from '../lib/useKeyboardStatus';
 import { CombosPanel } from './CombosPanel';
@@ -80,10 +80,45 @@ export function Editor({ api, index, initial, profiles, onOpen, onCreate, onDele
     }
   };
 
+  const showFromDisk = (latest: Keymap): void => {
+    setHistory(startHistory(latest));
+    setSaved(latest);
+  };
+
+  /** The file can change without this page: another tab, corne-cli or a text editor. */
   const save = async (): Promise<void> => {
-    await api.save(keymap);
+    const latest = await api.profile(keymap.name);
+    if (!sameKeymap(latest, saved)) {
+      if (!dirty) {
+        showFromDisk(latest);
+        throw new Error('El perfil había cambiado fuera de esta página. Ahora ves la última versión: revisala y probá de nuevo.');
+      }
+      const replace = window.confirm(`"${keymap.name}" cambió fuera de esta página después de que lo abriste. ¿Reemplazarlo por lo que ves acá?`);
+      if (!replace) throw new Error('No se guardó. Para ver la otra versión, recargá la página: se pierden los cambios de acá.');
+    }
+    if (dirty) await api.save(keymap);
     setSaved(keymap);
   };
+
+  const untouched = useRef<Keymap | null>(null);
+  untouched.current = dirty || busy ? null : keymap;
+  useEffect(() => {
+    const refresh = async (): Promise<void> => {
+      const shown = untouched.current;
+      if (document.hidden || !shown) return;
+      const latest = await api.profile(shown.name).catch(() => null);
+      if (!latest || untouched.current !== shown || sameKeymap(latest, shown)) return;
+      showFromDisk(latest);
+      setNotice({ kind: 'ok', text: 'El perfil cambió fuera de esta página. Ahora ves la última versión.' });
+    };
+    const onReturn = (): void => void refresh();
+    window.addEventListener('focus', onReturn);
+    document.addEventListener('visibilitychange', onReturn);
+    return () => {
+      window.removeEventListener('focus', onReturn);
+      document.removeEventListener('visibilitychange', onReturn);
+    };
+  }, [api]);
 
   const handleSave = () => attempt(async () => {
     await save();

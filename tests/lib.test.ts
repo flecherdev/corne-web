@@ -4,7 +4,7 @@ import { cliOriginFlag } from '../src/lib/origin';
 import { describeKey, formatAction, KeycodeIndex, parseAction } from '../src/lib/action.ts';
 import { halfShapes } from '../src/lib/geometry.ts';
 import { record, redo, startHistory, undo } from '../src/lib/history.ts';
-import { addLayer, keyAt, layersFromKeyboard, nextMacroId, removeLayer, removeMacro, setKey, swapKeys } from '../src/lib/keymap.ts';
+import { addLayer, keyAt, layersFromKeyboard, nextMacroId, removeLayer, removeMacro, sameKeymap, setKey, swapKeys } from '../src/lib/keymap.ts';
 import { evenFrames, MAX_FRAMES, packFrame, toMonochrome, unpackFrame } from '../src/lib/oled.ts';
 import type { KeycodeInfo, Keymap } from '../src/lib/types.ts';
 
@@ -130,4 +130,12 @@ test('reparte los cuadros de un GIF en tiempos iguales', () => {
   const long = evenFrames(new Array(500).fill(20));
   assert.ok(long.picks.length <= MAX_FRAMES);
   assert.equal(long.picks.at(-1)! > 480, true);
+});
+
+test('compara perfiles sin mirar el orden de las claves', () => {
+  const keymap = blank(1);
+  const { name, layers, ...rest } = keymap;
+  assert.ok(sameKeymap(keymap, { ...rest, layers, name, description: undefined }));
+  assert.ok(!sameKeymap(keymap, { ...keymap, config: { spanishAltGr: true } }));
+  assert.ok(!sameKeymap(keymap, setKey(keymap, 0, 3, 'KC_B')));
 });

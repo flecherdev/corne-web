@@ -13,6 +13,17 @@ interface Props {
 
 const POLL_INTERVAL = 1000;
 const BOOTLOADER_INTERVAL = 3000;
+const LAST_BUILD = 'corne-last-build';
+
+function storedBuild(): { id: string; startedAt: number } | null {
+  return JSON.parse(localStorage.getItem(LAST_BUILD) ?? 'null');
+}
+
+/** The build started last from this browser, while corne-cli still remembers it. */
+async function lastBuild(api: CorneApi): Promise<Build | null> {
+  const stored = storedBuild();
+  return stored && api.build(stored.id, 0).catch(() => null);
+}
 
 export function FirmwarePanel({ api, keymap, visible, onEdit, onSave }: Props) {
   const [environment, setEnvironment] = useState<FirmwareEnvironment | null>(null);
@@ -30,6 +41,17 @@ export function FirmwarePanel({ api, keymap, visible, onEdit, onSave }: Props) {
   useEffect(() => {
     if (visible) api.firmware().then(setEnvironment, (failure: ApiError) => setError(failure.message));
   }, [api, visible]);
+
+  // Reloading the page or changing profile must not lose a build that takes minutes.
+  useEffect(() => {
+    let current = true;
+    void lastBuild(api).then((found) => {
+      if (current && found?.profile === keymap.name && found.state !== 'failed') setBuild((started) => started ?? found);
+    });
+    return () => {
+      current = false;
+    };
+  }, [api, keymap.name]);
 
   useEffect(() => {
     if (!running || !build) return;
@@ -68,9 +90,17 @@ export function FirmwarePanel({ api, keymap, visible, onEdit, onSave }: Props) {
     setCopies(0);
     try {
       await onSave();
-      setBuild(await api.startBuild(keymap.name));
+      const started = await api.startBuild(keymap.name);
+      localStorage.setItem(LAST_BUILD, JSON.stringify({ id: started.id, startedAt: Date.now() }));
+      setBuild(started);
     } catch (failure) {
-      const { message, details = [] } = failure as ApiError;
+      const { code, message, details = [] } = failure as ApiError;
+      const other = code === 'JOB_RUNNING' ? await lastBuild(api) : null;
+      if (other?.state === 'running' && other.profile === keymap.name) {
+        setBuild(other);
+        setError('Ya había una compilación en curso: es la que ves acá. Si cambiaste algo después de empezarla, volvé a compilar cuando termine.');
+        return;
+      }
       setError([message, ...details].join(' '));
     }
   };
@@ -129,10 +159,30 @@ export function FirmwarePanel({ api, keymap, visible, onEdit, onSave }: Props) {
       {build && (
         <section>
           <h2>{running ? 'Compilando' : ready ? 'Firmware listo' : 'No compiló'}</h2>
+          {running && <BuildTime key={build.id} />}
           {build.error && <p class="notice error">{build.error}</p>}
           <pre class="log" ref={log} tabIndex={0}>{build.log.join('\n')}</pre>
         </section>
       )}
+    </div>
+  );
+}
+
+/** QMK goes quiet for minutes, so something has to show that it is still working. */
+function BuildTime() {
+  const [start] = useState(() => storedBuild()?.startedAt ?? Date.now());
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const seconds = Math.max(0, Math.floor((now - start) / 1000));
+  return (
+    <div>
+      <p>
+        Van {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}. En Windows suele tardar entre 2 y 4 minutos.
+      </p>
+      <p class="hint">QMK puede avisar que promicro_rp2040 es "deprecated" y después no escribir nada por un rato. Es normal: dejá abiertas esta página y la ventana de corne-cli.</p>
     </div>
   );
 }

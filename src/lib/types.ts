@@ -109,6 +109,7 @@ export interface FirmwareEnvironment {
 
 export interface Build {
   id: string;
+  profile: string;
   state: 'running' | 'succeeded' | 'failed';
   log: string[];
   nextLine: number;

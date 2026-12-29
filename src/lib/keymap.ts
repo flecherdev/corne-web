@@ -113,3 +113,14 @@ export function layersFromKeyboard(read: string[][][], names: readonly string[],
   while (count > minimum && isBlank(read[count - 1]!)) count--;
   return read.slice(0, count).map((keys, i) => ({ name: names[i] ?? (i === 0 ? 'Base' : `Capa ${i}`), keys }));
 }
+
+/** Whether two profiles would be the same file, whatever the order of their keys. */
+export function sameKeymap(a: Keymap, b: Keymap): boolean {
+  const canonical = (keymap: Keymap): string =>
+    JSON.stringify(keymap, (_, value: unknown) =>
+      value !== null && typeof value === 'object' && !Array.isArray(value)
+        ? Object.fromEntries(Object.entries(value).sort(([x], [y]) => (x < y ? -1 : 1)))
+        : value,
+    );
+  return canonical(a) === canonical(b);
+}
