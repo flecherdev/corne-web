@@ -11,39 +11,30 @@ Con ella podés:
 
 ## Usarla
 
-Hace falta Node 22.23.4 o más nuevo y corne-cli con el comando `serve`.
+Hace falta Node 22.23.4 o más nuevo y corne-cli 0.9.0 o más nuevo.
 
 ```bash
+npm install -g corne-cli
 npm install
 npm run build
 ```
 
-Después, desde la carpeta de corne-cli (ahí están tus perfiles):
+Después, desde la carpeta donde querés tener tus perfiles:
 
 ```bash
-npm install
-npm run dev -- serve --web ../corne-web/dist
+corne serve --web ruta/a/corne-web/dist
 ```
 
 Abrí http://127.0.0.1:4242. En Windows, para compilar firmware corré ese comando desde la terminal de QMK MSYS.
 
-## La primera vez
+Los cambios en vivo funcionan si el teclado ya tiene un firmware con VIA. Si no, instalalo una vez desde la solapa **Firmware**.
 
-Los cambios en vivo funcionan solo si el teclado ya tiene un firmware con VIA. Si no lo tiene, en **Firmware** marcá *Incluir VIA*, compilá y copialo a las dos mitades. Desde ahí alcanza con **Aplicar al teclado**.
+## Documentación
 
-Los macros, combos, pantallas y tiempos van dentro del firmware: si los cambiás hay que compilar y copiar otra vez.
-
-## En la Raspberry Pi
-
-```bash
-PI_HOST=usuario@ip-de-la-pi ./deploy/pi.sh   # desde Git Bash en Windows
-```
-
-Compila en la PC y levanta un contenedor con los archivos en el puerto 8092. corne-cli sigue corriendo en la PC donde está enchufado el teclado, y tiene que permitir esa dirección:
-
-```bash
-npm run dev -- serve --origin http://ip-de-la-pi:8092
-```
+- [Uso](docs/USO.md): perfiles, qué se aplica en vivo y qué necesita firmware, ñ con AltGr, problemas frecuentes.
+- [Arquitectura](docs/ARQUITECTURA.md): cómo está armada y cómo habla con corne-cli.
+- [Deploy en una Raspberry Pi](docs/DEPLOY.md): publicarla en tu red y agregarla a Homer.
+- [API de corne-cli](https://github.com/flecherdev/corne-cli/blob/main/docs/tecnica/API_LOCAL.md): el contrato entre los dos proyectos.
 
 ## Desarrollo
 
@@ -52,5 +43,3 @@ npm run dev     # http://127.0.0.1:4321, con `corne serve` abierto en otra termi
 npm run check   # tipos
 npm test
 ```
-
-`src/lib` tiene la lógica sin interfaz (acciones de teclas, edición del keymap, historial, cliente de la API) y `src/components` los componentes en Preact. Astro genera un sitio estático. Para apuntar a otra dirección de la API usá `PUBLIC_CORNE_API`. El contrato de la API está en `docs/tecnica/API_LOCAL.md` de corne-cli.
