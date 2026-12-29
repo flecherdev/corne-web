@@ -19,7 +19,7 @@ const DISPLAY_TYPES: { type: DisplayType; label: string }[] = [
 const MAX_LINES = 4;
 
 export function SettingsPanel({ keymap, onEdit }: Props) {
-  const { tappingTerm, permissiveHold = false, oledConfig = DEFAULT_OLED } = keymap.config ?? {};
+  const { tappingTerm, permissiveHold = false, spanishAltGr = false, oledConfig = DEFAULT_OLED } = keymap.config ?? {};
   const setOled = (changes: Partial<OledConfig>): void => onEdit(setConfig(keymap, { oledConfig: { ...oledConfig, ...changes } }));
 
   return (
@@ -49,6 +49,11 @@ export function SettingsPanel({ keymap, onEdit }: Props) {
           <input id="permissive-hold" type="checkbox" checked={permissiveHold} onChange={(e) => onEdit(setConfig(keymap, { permissiveHold: e.currentTarget.checked }))} />
           Contarla antes si tocás otra tecla mientras tanto
         </label>
+        <label class="check">
+          <input id="spanish-altgr" type="checkbox" checked={spanishAltGr} onChange={(e) => onEdit(setConfig(keymap, { spanishAltGr: e.currentTarget.checked }))} />
+          Escribir ñ, acentos, ¿ y ¡ con AltGr
+        </label>
+        <p class="hint">Para Windows con teclado en inglés (Estados Unidos): AltGr + N es ñ. Necesita una tecla AltGr en el perfil.</p>
         <p class="hint">Estos ajustes y las pantallas se instalan con el firmware.</p>
       </section>
       <section>

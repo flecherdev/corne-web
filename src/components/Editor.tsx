@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import type { KeycodeIndex } from '../lib/action';
 import type { ApiError, CorneApi } from '../lib/api';
 import { record, redo, startHistory, undo } from '../lib/history';
@@ -122,7 +122,8 @@ export function Editor({ api, index, initial, profiles, onOpen, onCreate, onDele
     };
   }, [api, keymap]);
 
-  useEffect(() => {
+  // Layout effect: Ctrl+S right after an edit must save that edit, not the previous render's.
+  useLayoutEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       if (!(event.ctrlKey || event.metaKey) || document.querySelector('dialog[open]')) return;
       const key = event.key.toLowerCase();
