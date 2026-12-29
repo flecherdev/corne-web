@@ -104,7 +104,7 @@ export function FirmwarePanel({ api, keymap, visible, onEdit, onSave }: Props) {
 
         {environment && (!environment.qmkHome || !environment.qmkCli) && (
           <div class="notice warning">
-            <p>{!environment.qmkCli ? 'No se encontró el comando qmk.' : 'No se encontró la carpeta qmk_firmware.'} En Windows, abrí <code>corne serve</code> desde la terminal de QMK MSYS.</p>
+            <p>{!environment.qmkCli ? 'No se encontró el comando qmk.' : 'No se encontró la carpeta qmk_firmware.'} Hace falta instalar <a href="https://docs.qmk.fm/newbs_getting_started">QMK</a>; en Windows, QMK MSYS.</p>
           </div>
         )}
 
