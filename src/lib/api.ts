@@ -1,10 +1,12 @@
 import type {
   Build,
+  Display,
   FirmwareEnvironment,
   KeyboardStatus,
   KeycodeInfo,
   Keymap,
   ProfileSummary,
+  ScreenPreview,
   Template,
   Validation,
 } from './types';
@@ -60,6 +62,9 @@ export class CorneApi {
   remove = (name: string): Promise<void> => this.request('DELETE', profilePath(name));
 
   validate = (keymap: Keymap): Promise<Validation> => this.request('POST', '/keymap/validate', keymap);
+
+  previewScreen = (display: Display, layerNames: readonly string[]): Promise<ScreenPreview> =>
+    this.request('POST', '/oled/preview', { display, layerNames });
 
   keyboard = (): Promise<KeyboardStatus> => this.request('GET', '/keyboard');
   readKeyboard = async (profile?: string): Promise<string[][][]> => {

@@ -5,6 +5,7 @@ import { describeKey, formatAction, KeycodeIndex, parseAction } from '../src/lib
 import { halfShapes } from '../src/lib/geometry.ts';
 import { record, redo, startHistory, undo } from '../src/lib/history.ts';
 import { addLayer, keyAt, layersFromKeyboard, nextMacroId, removeLayer, removeMacro, setKey, swapKeys } from '../src/lib/keymap.ts';
+import { evenFrames, MAX_FRAMES, packFrame, toMonochrome, unpackFrame } from '../src/lib/oled.ts';
 import type { KeycodeInfo, Keymap } from '../src/lib/types.ts';
 
 const info = (code: string, value: number, label: string, category = 'letters'): KeycodeInfo => ({
@@ -95,4 +96,38 @@ test('asks for --origin only where corne-cli would reject the page', () => {
   }
   assert.equal(cliOriginFlag('http://192.168.1.10:8092'), ' --origin http://192.168.1.10:8092');
   assert.equal(cliOriginFlag('https://flecherdev.github.io.evil.com'), ' --origin https://flecherdev.github.io.evil.com');
+});
+
+test('pasa una imagen a los bytes de la pantalla y la recupera', () => {
+  const size = { width: 128, height: 32 };
+  const lit = Uint8Array.from({ length: 128 * 32 }, (_, i) => (i % 7 === 0 ? 1 : 0));
+  const frame = packFrame(lit, size);
+  assert.equal(frame.length, 684);
+  assert.deepEqual(unpackFrame(frame, size), lit);
+
+  const corner = new Uint8Array(128 * 32);
+  corner[9 * 128 + 3] = 1;
+  assert.equal(atob(packFrame(corner, size)).charCodeAt(128 + 3), 0b10);
+});
+
+test('pasa a blanco y negro con umbral, inversión y puntos', () => {
+  const size = { width: 8, height: 8 };
+  const grey = new Uint8ClampedArray(8 * 8 * 4).map((_, i) => (i % 4 === 3 ? 255 : 100));
+  const count = (lit: Uint8Array): number => lit.reduce((sum, on) => sum + on, 0);
+  const tone = { threshold: 128, invert: false, dither: false };
+  assert.equal(count(toMonochrome(grey, size, tone)), 0);
+  assert.equal(count(toMonochrome(grey, size, { ...tone, threshold: 90 })), 64);
+  assert.equal(count(toMonochrome(grey, size, { ...tone, invert: true })), 64);
+  const dots = count(toMonochrome(grey, size, { ...tone, dither: true }));
+  assert.ok(dots > 15 && dots < 35, `${dots}`);
+  assert.equal(count(toMonochrome(new Uint8ClampedArray(8 * 8 * 4).fill(0), size, tone)), 0);
+});
+
+test('reparte los cuadros de un GIF en tiempos iguales', () => {
+  assert.deepEqual(evenFrames([0]), { picks: [0], frameDelay: 100 });
+  assert.deepEqual(evenFrames([100, 100, 100]), { picks: [0, 1, 2], frameDelay: 100 });
+  assert.deepEqual(evenFrames([100, 300]), { picks: [0, 1, 1, 1], frameDelay: 100 });
+  const long = evenFrames(new Array(500).fill(20));
+  assert.ok(long.picks.length <= MAX_FRAMES);
+  assert.equal(long.picks.at(-1)! > 480, true);
 });

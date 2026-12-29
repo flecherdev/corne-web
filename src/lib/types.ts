@@ -21,11 +21,30 @@ export interface Combo {
   term?: number;
 }
 
-export type DisplayType = 'logo' | 'status' | 'keylog' | 'custom' | 'image' | 'animation' | 'none';
+export type DisplayType = 'keys' | 'layer' | 'wpm' | 'status' | 'keylog' | 'custom' | 'logo' | 'image' | 'animation' | 'none';
+export type DisplayFont = 'condensed' | 'mono' | 'pixel';
+export type DisplaySize = 8 | 16 | 24 | 32 | 48;
 
 export interface Display {
   type: DisplayType;
   text?: string[];
+  font?: DisplayFont;
+  /** Height of the letters, in pixels. */
+  size?: DisplaySize;
+  /** `keys`: what is being typed instead of the last key. */
+  trail?: boolean;
+  orientation?: 'horizontal' | 'vertical';
+  flip?: boolean;
+  /** Base64, 512 bytes each: see oled.ts. */
+  frames?: string[];
+  frameDelay?: number;
+}
+
+export interface ScreenPreview {
+  width: number;
+  height: number;
+  frameDelay: number;
+  frames: string[];
 }
 
 export interface OledConfig {
@@ -33,6 +52,7 @@ export interface OledConfig {
   leftDisplay: Display;
   rightDisplay: Display;
   timeout?: number;
+  clearKeysAfter?: number;
 }
 
 export interface KeymapConfig {
