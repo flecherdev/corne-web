@@ -1,4 +1,14 @@
-# Deploy en una Raspberry Pi
+# Deploy
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` publica cada cambio de `main` en https://flecherdev.github.io/corne-web/. Los pull requests solo se compilan y prueban.
+
+La primera vez, en **Settings → Pages**, elegí **GitHub Actions** como *Source*. En Pages el sitio vive en `/corne-web/`, así que ese build usa `--base /corne-web/`; en la Pi y con `corne serve --web` sigue en `/`.
+
+corne-cli acepta esa dirección de fábrica desde la 0.10.0. Si hacés un fork, tus usuarios necesitan `corne serve --origin https://tu-usuario.github.io`.
+
+# Raspberry Pi
 
 El sitio es estático: en la Pi corre solo nginx, en un contenedor. corne-cli sigue en la PC que tiene el teclado.
 
@@ -24,6 +34,8 @@ En la PC del teclado, con la dirección exacta que abrís en el navegador:
 ```bash
 corne serve --origin http://192.168.1.10:8092
 ```
+
+Para no escribirlo cada vez, en Windows: `corne launcher install --at-login --origin http://192.168.1.10:8092`.
 
 Sin `--origin`, corne-cli rechaza los pedidos. Es a propósito: la API puede instalar firmware, y si no lo controlara cualquier página abierta podría usarla.
 

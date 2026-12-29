@@ -63,8 +63,9 @@ legend { padding: 0 0 6px; }
 
 .loading { padding: 20vh var(--gutter); text-align: center; color: var(--muted); }
 .offline { max-width: 640px; margin: 12vh auto; padding: 0 var(--gutter); display: grid; gap: 16px; justify-items: start; }
+.offline section { display: grid; gap: 12px; justify-items: start; max-width: 100%; }
 .offline h1 { font-size: 40px; line-height: 1.05; }
-.offline pre { padding: 14px 18px; background: var(--plate); color: #fff; border-radius: 6px; font-size: 18px; }
+.offline pre { padding: 14px 18px; background: var(--plate); color: #fff; border-radius: 6px; font-size: 18px; max-width: 100%; overflow-x: auto; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px var(--gutter); }
 .profile, .main-actions { display: flex; flex-wrap: wrap; gap: 8px; }

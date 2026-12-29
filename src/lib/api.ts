@@ -10,6 +10,7 @@ import type {
 } from './types';
 
 const DEFAULT_URL = 'http://127.0.0.1:4242';
+const LOCAL_HOSTS = ['127.0.0.1', 'localhost'];
 
 export class ApiError extends Error {
   readonly code: string;
@@ -36,7 +37,8 @@ export class CorneApi {
    */
   static async connect(): Promise<CorneApi | null> {
     const configured = import.meta.env.PUBLIC_CORNE_API as string | undefined;
-    const candidates = configured ? [configured] : [window.location.origin, DEFAULT_URL];
+    const { origin, hostname } = window.location;
+    const candidates = configured ? [configured] : LOCAL_HOSTS.includes(hostname) ? [origin, DEFAULT_URL] : [DEFAULT_URL];
     for (const url of new Set(candidates)) {
       const api = new CorneApi(url);
       const health = await api.request<{ name: string }>('GET', '/health').catch(() => null);
